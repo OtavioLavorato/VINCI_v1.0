@@ -7,20 +7,20 @@ class HwkEagles {
 
   public:
 
-    HwkEagles(int enA, int in1, int in2, int enB, int in3, int in4);
+    HwkEagles(int ENA, int IN1, int IN2, int ENB, int IN3, int IN4);
 
-    void begin();
+    void defineMotors();
 
     void forward(int vel);
     void backward(int vel);
-    void left(int velE, int velD);
-    void right(int velE, int velD);
+    void left90(int velE, int velD);
+    void right90(int velE, int velD);
     void stop();
 
   private:
 
-    int _enA, _in1, _in2;
-    int _enB, _in3, _in4;
+    int _ENA, _IN1, _IN2;
+    int _ENB, _IN3, _IN4;
 };
 
 #endif
