@@ -1,19 +1,20 @@
-#ifndef VinciEagles
-#define VinciEagles
+#ifndef VinciEagles_h
+#define VinciEagles_h
 
 #include <Arduino.h>
 
-class VinciEagles{
+class VinciEagles {
   private:
-      int pinForward;
-      int pinBackward;
-      int ENX;
-  public:
-      VinciEagles(int _pinForward, int _pinBackward, int _ENXvel);
-      void setMoviment(char guide, int velocidade);
-      void setSpeed(int velocidade);
-      void run(char guide);
-};
+    int pinForward;
+    int pinBackward;
+    int ENX;
 
+  public:
+    VinciEagles(int _pinForward, int _pinBackward, int _ENXvel);
+
+    void setMoviment(char guide, int velocidade);
+    void setSpeed(int velocidade);
+    void setSense(char guide);
+};
 
 #endif
