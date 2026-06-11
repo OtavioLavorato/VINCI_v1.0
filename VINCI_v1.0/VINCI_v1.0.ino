@@ -1,12 +1,12 @@
 #include "VinciEagles.h"
 
-#define SENSOR_ESQ1 A1      
-#define SENSOR_ESQ2 A2     
-#define SENSOR_ESQ3 A3      
-#define SENSOR_CENTRAL A4 
-#define SENSOR_DIR1 A5     
-#define SENSOR_DIR2 A6      
-#define SENSOR_DIR3 A7      
+#define SENSOR_ESQ1 A0      
+#define SENSOR_ESQ2 A6     
+#define SENSOR_ESQ3 A1      
+#define SENSOR_CENTRAL A2 
+#define SENSOR_DIR1 A4     
+#define SENSOR_DIR2 A7      
+#define SENSOR_DIR3 A3      
 #define vcc_seguilinha 9
 #define gnd_seguilinha 10
 // -------DEBUGs-------
