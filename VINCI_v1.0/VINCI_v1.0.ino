@@ -18,7 +18,7 @@
 #define ledVermelhoEsq 30
 
 int mediaLinha = 900;
-int mediaLinhaSC = 720;
+int mediaLinhaSC = 750;
 int velocidade = 200;
 int velocidadeAlinhamento = 100;
 //               INF|INB|ENX
