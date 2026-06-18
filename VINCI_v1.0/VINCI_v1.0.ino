@@ -17,8 +17,7 @@
 #define ledAmareloEsq 31
 #define ledVermelhoEsq 30
 
-int mediaLinha = 900;
-int mediaLinhaSC = 750;
+
 int velocidade = 200;
 int velocidadeAlinhamento = 100;
 //               INF|INB|ENX
@@ -45,4 +44,5 @@ void setup() {
   };
 
 void loop(){
-  }
+  Seguelinha();
+ };
