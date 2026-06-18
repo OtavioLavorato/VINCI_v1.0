@@ -1,4 +1,6 @@
 void SegueLinha() {     // > : preto | <: branco || 1: branco | 0: preto
+  int mediaLinha = 920;
+  int mediaLinhaSC = 780;
     updateSensors();
     // LINHA RETA
     if (((SE1 < mediaLinha) && (SE2 < mediaLinha) && (SE3 < mediaLinha) && // 1110111
@@ -8,6 +10,21 @@ void SegueLinha() {     // > : preto | <: branco || 1: branco | 0: preto
       motorE.setMoviment('F', velocidade);
       motorD.setMoviment('F', velocidade);
     }
+
+    else if (((SE1 < mediaLinha) && (SE2 < mediaLinha) && (SE3 < mediaLinha) && // 1110011
+        (SD1 > mediaLinha) && (SD2 < mediaLinha) && (SD3 < mediaLinha)) && 
+        (SC > mediaLinhaSC)){
+          motorE.setMoviment('F', velocidade);
+          motorD.setMoviment('F', velocidadeAlinhamento);
+          
+          }
+     else if (((SE1 > mediaLinha) && (SE2 < mediaLinha) && (SE3 < mediaLinha) && // 1110011
+        (SD1 < mediaLinha) && (SD2 < mediaLinha) && (SD3 < mediaLinha)) && 
+        (SC > mediaLinhaSC)){
+          motorE.setMoviment('F', velocidadeAlinhamento);
+          motorD.setMoviment('F', velocidade);
+          
+          }
     // ÁREA BRANCA ? GAP
     else if (((SE1 < mediaLinha) && (SE2 < mediaLinha) && (SE3 < mediaLinha) && // 1111111
               (SD1 < mediaLinha) && (SD2 < mediaLinha) && (SD3 < mediaLinha)) &&
@@ -94,5 +111,10 @@ void SegueLinha() {     // > : preto | <: branco || 1: branco | 0: preto
       motorE.setMoviment('F', velocidade);
       motorD.setMoviment('B', velocidade);
     }
+    
   }
+  else{
+      motorE.setMoviment('F', velocidade);
+      motorD.setMoviment('F', velocidade);
+      }
 }
