@@ -17,7 +17,8 @@ void SegueLinha() {
         return;
     }
 
-    if (SC > mediaLinhaSC) {
+    if ((SD1 <= mediaLinha && SD2 <= mediaLinha && SD3 <= mediaLinha && SE3 <= mediaLinha && SE2 <= mediaLinha && SE1 <= mediaLinha && SC >= mediaLinhaSC) || //B-B-B-P-B-B-B
+      (SD1 <= mediaLinha && SD2 <= mediaLinha && SD3 >= mediaLinha && SE3 >= mediaLinha && SE2 <= mediaLinha && SE1 <= mediaLinha && SC >= mediaLinhaSC)) {
         motorE.setMoviment('F', 180);
         motorD.setMoviment('F', 180);
     } else {
