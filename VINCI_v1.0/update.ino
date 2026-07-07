@@ -6,4 +6,9 @@ void updateSensors(){
       SD2 = analogRead(SENSOR_DIR2);
       SD3 = analogRead(SENSOR_DIR3);
       SC = analogRead(SENSOR_CENTRAL);
+      SCE = analogRead(SENSORCENTRALESQ);
+      SCD = analogRead(SENSORCENTRALDIR);
+
+      SCORE = analogRead(CEsq); //LÊ SENSOR DE COR ESQUERDA
+      SCORD = analogRead(CDir); //LÊ SENSOR DE COR DIREITA
 }
