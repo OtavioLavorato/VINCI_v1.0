@@ -27,7 +27,7 @@ char getColorGreen() {
   digitalWrite(pinVerdeSDCEsq, HIGH);
   digitalWrite(pinVermelhoSDCEsq, LOW);
 
-  delay(100);
+  delay(10);
 
   for (int i = 0; i < 10; i++) {
     updateSensors();
@@ -48,7 +48,7 @@ char getColorGreen() {
   digitalWrite(pinVerdeSDCEsq, LOW);
   digitalWrite(pinVermelhoSDCEsq, HIGH);
 
-  delay(100);
+  delay(10);
 
   for (int i = 0; i < 10; i++) {
     updateSensors();
@@ -74,28 +74,25 @@ char getColorGreen() {
 
   bool verdeNaEsq = (subEsq <= mediaCorEsq);
   bool verdeNaDir = (subDir <= mediaCorDir);
-
-  Serial.print("SE=");
-  Serial.print(subEsq);
-  Serial.print(" SD=");
-  Serial.println(subDir);
+  Serial.print(subEsq); Serial.print("  "); Serial.print(subDir);
 
   if (verdeNaEsq && verdeNaDir) {
-    Serial.println("B");
+    Serial.println("  BECO");
     return 'B';
   }
 
   if (verdeNaEsq) {
-    Serial.println("E");
+    Serial.println("  ESQUERDA");
     return 'E';
   }
 
   if (verdeNaDir) {
-    Serial.println("D");
+    Serial.println("  DIREITA");
     return 'D';
+
   }
 
-  Serial.println("S");
+  Serial.println("  RETO");
   return 'S';
 }
 char getColorRed(){
@@ -137,9 +134,7 @@ char getColorRed(){
   subEsq = azulEsq - vermelhoEsq;   //SUBTRAÇÃO DAS REFLETÂNCIAS
   subDir = azulDir - vermelhoDir;
 
-  Serial.print(subEsq);
-  Serial.print("   ");
-  Serial.println(subDir);
+
 
   if(subEsq >= 17 && subDir >= 35){   //ANÁLISE DA REFLETÂNCIA VERMELHA
     contRed++;

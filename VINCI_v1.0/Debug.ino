@@ -92,85 +92,177 @@ void Debug(int num){
       break;
   }
 }
-void coletarValores(){
-        digitalWrite(buzzer, HIGH);
-      delay(50);
-      digitalWrite(buzzer, LOW);
-      delay(50);
-      digitalWrite(buzzer, HIGH);
-      delay(50);
-      digitalWrite(buzzer, LOW);
-      delay(50);
-      delay(2500);
-      digitalWrite(buzzer, HIGH);
-      delay(50);
-      digitalWrite(buzzer, LOW);
-      delay(50);
-      digitalWrite(buzzer, HIGH);
-      delay(50);
-      digitalWrite(buzzer, LOW);
-      delay(50);
-      tone(buzzer, 650);
-      delay(3000);
-      noTone(buzzer); 
-      digitalWrite(buzzer, HIGH);
-      delay(50);
-      digitalWrite(buzzer, LOW);
-      delay(50);
-      digitalWrite(buzzer, HIGH);
-      delay(50);
-      digitalWrite(buzzer, LOW);
-      delay(50);
-      digitalWrite(buzzer, HIGH);
-      delay(50);
-      digitalWrite(buzzer, LOW);
-      delay(50);
-      motorE.setMoviment('B', velocidade);
-      motorD.setMoviment('B', velocidade);
-      delay(400);
-      motorE.setMoviment('S', 0);
-      motorD.setMoviment('S', 0);
-      delay(500);
-      tone(buzzer, 650);
-      delay(3000);
-      noTone(buzzer);     // para o som
-      delay(250);
-      digitalWrite(buzzer, HIGH);
-      delay(50);
-      digitalWrite(buzzer, LOW);
-      delay(50);
-      digitalWrite(buzzer, HIGH);
-      delay(50);
-      digitalWrite(buzzer, LOW);
-      delay(50);
-      digitalWrite(buzzer, HIGH);
-      delay(50);
-      digitalWrite(buzzer, LOW);
-      delay(10000);
+void coletarSegueLinha() {
+
+  digitalWrite(buzzer, HIGH);
+  delay(80);
+  digitalWrite(buzzer, LOW);
+  delay(80);
+  digitalWrite(buzzer, HIGH);
+  delay(80);
+  digitalWrite(buzzer, LOW);
+
+  delay(1500);
+
+  tone(buzzer, 650); 
+
+  long somaLinha = 0;
+  long somaSC = 0;
+
+
+  for (int i = 0; i < 500; i++) {
+
+    somaLinha += analogRead(SENSOR_ESQ1);
+    somaLinha += analogRead(SENSOR_ESQ2);
+    somaLinha += analogRead(SENSOR_ESQ3);
+
+    somaLinha += analogRead(SENSOR_DIR1);
+    somaLinha += analogRead(SENSOR_DIR2);
+    somaLinha += analogRead(SENSOR_DIR3);
+
+    somaSC += analogRead(SENSOR_CENTRAL);
+
+    delay(1);
+  }
+
+  noTone(buzzer);
+
+  int mediaLinha = somaLinha / 3000; 
+  int mediaSC = somaSC / 500;
+
+
+  Serial.print("mediaLinha = ");
+  Serial.println(mediaLinha);
+
+  Serial.print("mediaLinhaSC = ");
+  Serial.println(mediaSC);
+
+  Serial.print("Faixa Linha: ");
+  Serial.print(mediaLinha - 80);
+  Serial.print(" até ");
+  Serial.println(mediaLinha + 80);
+
+  Serial.print("Faixa SC: ");
+  Serial.print(mediaSC - 80);
+  Serial.print(" até ");
+  Serial.println(mediaSC + 80);
+
+
+  for (int i = 0; i < 3; i++) {
+    digitalWrite(buzzer, HIGH);
+    delay(60);
+    digitalWrite(buzzer, LOW);
+    delay(60);
+  }
+ delay(4000);
 }
-void PrintSegueLinha(){
-  Serial.print(" | SE3: ");
-  Serial.print(analogRead(SENSOR_ESQ3));
+void PrintSegueLinha() {
+  updateSensors();
+  Serial.print(SE3);
 
-  Serial.print(" | SE2: ");
-  Serial.print(analogRead(SENSOR_ESQ2));
+  Serial.print("|");
+  Serial.print(SE2);
 
-  Serial.print(" | SE1: ");
-  Serial.print(analogRead(SENSOR_ESQ1));
+  Serial.print("|");
+  Serial.print(SE1);
 
-  Serial.print(" | SC: ");
-  Serial.print(analogRead(SENSOR_CENTRAL));
+  Serial.print("|");
+  Serial.print(SC);
 
-  Serial.print(" | SD1: ");
-  Serial.print(analogRead(SENSOR_DIR1));
+  Serial.print("|");
+  Serial.print(SCD);
 
-  Serial.print(" | SD2: ");
-  Serial.print(analogRead(SENSOR_DIR2));
+  Serial.print("|");
+  Serial.print(SD1);
 
-  Serial.print(" | SD3: ");
-  Serial.println(analogRead(SENSOR_DIR3));
+  Serial.print("|");
+  Serial.print(SD2);
+
+  Serial.print("|");
+  Serial.println(SD3);
 
 
 
-  delay(100);
+  }
+
+void debugOLEDSegueLinha(){
+  updateSensors();
+   writeOLED(
+    String(SE3 > mediaLinha ? 1 : 0) +
+    "|" + String(SE2 > mediaLinha ? 1 : 0) +
+    "|" + String(SE1 > mediaLinha ? 1 : 0) +
+    "|" + String(SC > mediaLinhaSC ? 1 : 0) +
+    "|" + String(SD1 > mediaLinha ? 1 : 0) +
+    "|" + String(SD2 > mediaLinha ? 1 : 0) +
+    "|" + String(SD3 > mediaLinha ? 1 : 0),
+    1
+);
+}
+void debugOLED(String tag1, int val1, String tag2, int val2) {
+
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+
+  if (tag1 != "" && tag2 == "") {
+
+    display.setCursor(45, 10);
+    display.print(tag1);
+
+    display.setTextSize(2);
+    display.setCursor(45, 28);
+    display.print(val1);
+
+  } else if (tag1 == "" && tag2 != "") {
+
+    display.setCursor(45, 10);
+    display.print(tag2);
+
+    display.setTextSize(2);
+    display.setCursor(45, 28);
+    display.print(val2);
+
+  } else if (tag1 != "" && tag2 != "") {
+
+    display.drawFastVLine(63, 0, 64, SSD1306_WHITE);
+
+    display.setTextSize(1);
+
+    // Esquerda
+    display.setCursor(8, 10);
+    display.print(tag1);
+
+    display.setTextSize(2);
+    display.setCursor(8, 28);
+    display.print(val1);
+
+    // Direita
+    display.setTextSize(1);
+    display.setCursor(72, 10);
+    display.print(tag2);
+
+    display.setTextSize(2);
+    display.setCursor(72, 28);
+    display.print(val2);
+  }
+
+  display.display();
+}
+
+void logoOLED(){
+  display.clearDisplay();
+  display.drawBitmap(0, 0, logoEagles, 128, 64, SSD1306_WHITE);
+  display.display();
+}
+
+void writeOLED(String texto, int size) {
+  display.clearDisplay();
+
+  display.setTextSize(size);
+  display.setTextColor(SSD1306_WHITE);
+
+  display.setCursor(0, 20);
+  display.print(texto);
+
+  display.display();
 }

@@ -1,18 +1,39 @@
 #include "VinciEagles.h"
+#include "logo.h"
+#include <Wire.h>
+#include <Servo.h>
+#include <SharpIR.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <Fonts/FreeSansBold9pt7b.h>
+#include <NewPing.h>
 
+
+// -------------- Definição dos Pinos ---------------------
+
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+// -------ULTRASSÔNICOS-------
+#define TRIG_DIR 22
+#define ECHO_DIR 23
+#define TRIG_ESQ 24
+#define ECHO_ESQ 25
+#define MAX_DIST 100
+  // -------RECONHECIMENTO-------
+#define pinSharp A10
+#define fimDeCurso 2
+// -------SEGUELINHA-------
 #define SENSOR_ESQ1 A3
 #define SENSOR_ESQ2 A4
 #define SENSOR_ESQ3 A5
 #define SENSORCENTRALESQ A7
 #define SENSOR_CENTRAL A12
 #define SENSORCENTRALDIR A6
-#define SENSOR_DIR1 A2
+#define SENSOR_DIR1 A2 
 #define SENSOR_DIR2 A1
 #define SENSOR_DIR3 A0
-#define VCC_SC 53
-#define VCC_EN5 22
 // -------DEBUGs-------
-#define buzzer 36
+#define buzzer 28
 #define ledVermelhoDir 35
 #define ledAmareloDir 34
 #define ledVerdeDir 33
@@ -28,21 +49,43 @@
 #define pinVermelhoSDCEsq 7
 #define CEsq A9
 #define CDir A8
-
+// -------MÉDIAS VELOCIDADE-------
 int velocidade = 180;
-int velocidadeAlinhamento = 100;
-int velocidadeCurva = 100;
-int contRed;
+int velocidade2 = 195;
+int contRed = 0;
+int velocidadeCurva = 225;
+// -------MÉDIAS SEGUELINHA-------
 int mediaLinha = 900;
-int mediaLinhaSC= 950;
-int mediaCorEsq = -5;
-int mediaCorDir = -8;
-int SE1 = 0, SE2 = 0, SE3 = 0, SD1 = 0, SD2 = 0, SD3 = 0, SCORE = 0, SCORD = 0, SC = 0, SCE = 0, SCD = 0,DIS;
-//               INF|INB|ENX
+int mediaLinhaSC= 900;
+// -------MÉDIAS COR-------
+int mediaCorEsq = 59;
+int mediaCorDir = -4;   
+// -------VARIÁVEIS-------
+int SE1 = 0, SE2 = 0, SE3 = 0, SD1 = 0, SD2 = 0, SD3 = 0, SCORE = 0, SCORD = 0, SC = 0, SCE = 0, SCD = 0, Vol1 = 0, Vol2 = 0, Vol3 = 0, Sharp = 0, fCurso = 0, ultraDir = 0, ultraEsq = 0;
+
+//               INF|INB|ENX          
 VinciEagles motorE(48, 51, 11); // M2
 VinciEagles motorD(46, 47, 12); // M1
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
+NewPing sensorDir(TRIG_DIR, ECHO_DIR, MAX_DIST);
+NewPing sensorEsq(TRIG_ESQ, ECHO_ESQ, MAX_DIST);
+SharpIR sharp(pinSharp, 430); // GP2Y0A41SK0F
+
 void setup() {
   Serial.begin(9600);
+  display.setFont(&FreeSansBold9pt7b);
+
+  Wire.begin();
+
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+    Serial.println("Falha ao iniciar o display!");
+    while (1);
+  }
+
+  display.clearDisplay();
+  display.setTextColor(SSD1306_WHITE);
+  display.display();
+  // -------DEBUGs-------
   pinMode(ledVermelhoDir, OUTPUT);
   pinMode(ledAmareloDir, OUTPUT);
   pinMode(ledVerdeDir, OUTPUT);
@@ -50,23 +93,32 @@ void setup() {
   pinMode(ledAmareloEsq, OUTPUT);
   pinMode(ledVermelhoEsq, OUTPUT);
   pinMode(buzzer, OUTPUT);
-   pinMode(pinAzulSDCDir, OUTPUT);
+  // -------ULTRASSÔNICOS-------
+  pinMode(TRIG_DIR, OUTPUT);
+  pinMode(ECHO_DIR, INPUT);
+  pinMode(TRIG_ESQ, OUTPUT);
+  pinMode(ECHO_ESQ, INPUT);
+  // -------RECONHECIMENTO-------
+  pinMode(pinSharp, INPUT);
+  pinMode(fimDeCurso, INPUT_PULLUP);
+  // -------LEDs SENSOR DE COR-------
+  pinMode(pinAzulSDCDir, OUTPUT);
   pinMode(pinVerdeSDCDir, OUTPUT);
   pinMode(pinVermelhoSDCDir, OUTPUT);
   pinMode(pinAzulSDCDEsq, OUTPUT);
   pinMode(pinVerdeSDCEsq, OUTPUT);
   pinMode(pinVermelhoSDCEsq, OUTPUT);
+  // -------SEGUELINHA-------
   pinMode(SENSOR_ESQ1, INPUT);
   pinMode(SENSOR_ESQ2, INPUT);
   pinMode(SENSOR_ESQ3, INPUT);
+  pinMode(SENSORCENTRALESQ, INPUT);
   pinMode(SENSOR_CENTRAL, INPUT);
+  pinMode(SENSORCENTRALDIR, INPUT);
   pinMode(SENSOR_DIR1, INPUT);
   pinMode(SENSOR_DIR2, INPUT);
   pinMode(SENSOR_DIR3, INPUT);
-  pinMode(VCC_SC, OUTPUT);
-  digitalWrite(VCC_SC, HIGH);
-  pinMode(VCC_EN5, OUTPUT);
-  digitalWrite(VCC_EN5, LOW);
+  //  desliga os leds
   digitalWrite(pinAzulSDCDir, HIGH);
   digitalWrite(pinVerdeSDCDir, HIGH);
   digitalWrite(pinVermelhoSDCDir, HIGH);
@@ -74,9 +126,7 @@ void setup() {
   digitalWrite(pinVerdeSDCEsq, HIGH);
   digitalWrite(pinVermelhoSDCEsq, HIGH);
   };
-int ultimoLado;
 void loop() {
 
- getColorGreen();
- delay(500);
+
 }
