@@ -12,7 +12,6 @@ void updateSensors(){
       SCORE = analogRead(CEsq); //LÊ SENSOR DE COR ESQUERDA
       SCORD = analogRead(CDir); //LÊ SENSOR DE COR DIREITA
 
-      Sharp = sharp.distance(); //LÊ SENSOR SHARP
       fCurso = digitalRead(fimDeCurso);
 }
 

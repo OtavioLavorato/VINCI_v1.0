@@ -23,8 +23,8 @@
 #define pinSharp A10
 #define fimDeCurso 2
 // -------SEGUELINHA-------
-#define SENSOR_ESQ1 A3
-#define SENSOR_ESQ2 A4
+#define SENSOR_ESQ1 A4
+#define SENSOR_ESQ2 A3
 #define SENSOR_ESQ3 A5
 #define SENSORCENTRALESQ A7
 #define SENSOR_CENTRAL A12
@@ -78,7 +78,7 @@ void setup() {
   Wire.begin();
 
   if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
-    Serial.println("Falha ao iniciar o display!");
+    writeOLED("Falha ao iniciar o display", 1);
     while (1);
   }
 
@@ -125,8 +125,19 @@ void setup() {
   digitalWrite(pinAzulSDCDEsq, HIGH);
   digitalWrite(pinVerdeSDCEsq, HIGH);
   digitalWrite(pinVermelhoSDCEsq, HIGH);
-  };
+  //  desliga os leds debug
+  digitalWrite(ledVermelhoDir, LOW);
+  digitalWrite(ledAmareloDir, LOW);
+  digitalWrite(ledVerdeDir, LOW);
+  digitalWrite(ledVerdeEsq, LOW);
+  digitalWrite(ledAmareloEsq, LOW);
+  digitalWrite(ledVermelhoEsq, LOW);
+  digitalWrite(buzzer, LOW);
+  //  logo display
+  logoOLED();
+  Debug(11);
+  delay(200);
+}
 void loop() {
-
-
+ debugOLEDSegueLinha();
 }

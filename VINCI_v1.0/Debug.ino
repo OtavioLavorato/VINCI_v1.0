@@ -90,6 +90,17 @@ void Debug(int num){
       digitalWrite(ledVerdeDir, HIGH);
       digitalWrite(ledVerdeEsq, HIGH);
       break;
+    case 11:
+
+      digitalWrite(buzzer, HIGH);
+      delay(50);
+      digitalWrite(buzzer, LOW);
+      delay(50);
+      digitalWrite(buzzer, HIGH);
+      delay(50);
+      digitalWrite(buzzer, LOW);
+      delay(50);
+      break;
   }
 }
 void coletarSegueLinha() {
