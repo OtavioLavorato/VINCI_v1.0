@@ -61,8 +61,8 @@ int mediaLinhaSC= 900;
 int mediaCorEsq = 59;
 int mediaCorDir = -4;   
 // -------VARIÁVEIS-------
-int SE1 = 0, SE2 = 0, SE3 = 0, SD1 = 0, SD2 = 0, SD3 = 0, SCORE = 0, SCORD = 0, SC = 0, SCE = 0, SCD = 0, Vol1 = 0, Vol2 = 0, Vol3 = 0, Sharp = 0, fCurso = 0, ultraDir = 0, ultraEsq = 0;
-
+int SE1 = 0, SE2 = 0, SE3 = 0, SD1 = 0, SD2 = 0, SD3 = 0, SCORE = 0, SCORD = 0, SC = 0, SCE = 0, SCD = 0, Vol1 = 0, Vol2 = 0, Vol3 = 0, Sharp = 0, ultraDir = 0, ultraEsq = 0;
+bool fCurso = false;
 //               INF|INB|ENX          
 VinciEagles motorE(48, 51, 11); // M2
 VinciEagles motorD(46, 47, 12); // M1
@@ -136,8 +136,14 @@ void setup() {
   //  logo display
   logoOLED();
   Debug(11);
-  delay(200);
+
 }
 void loop() {
- debugOLEDSegueLinha();
+ updateSensors();
+ if(fCurso == false){
+  Serial.println("false");
+  }else{
+    Serial.println("true");
+  }
+
 }

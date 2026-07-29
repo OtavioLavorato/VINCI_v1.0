@@ -112,40 +112,41 @@ void curvaDir(){
   delay(300);
   motorD.setMoviment('F', 200);
   motorE.setMoviment('B', 200); // 
-  delay(1800);
+  delay(1600);
   motorD.setMoviment('S', 0);
   motorE.setMoviment('S', 0);
   delay(300);
   motorD.setMoviment('F', 130);
   motorE.setMoviment('F', 130);
-  delay(1400);
+  delay(1800);
   motorD.setMoviment('S', 0);
   motorE.setMoviment('S', 0);
   delay(300);
   motorD.setMoviment('B', 200);
   motorE.setMoviment('F', 200);
-  delay(1800);
+  delay(1500);
   motorD.setMoviment('S', 0);
   motorE.setMoviment('S', 0);
   delay(300);
-  motorD.setMoviment('F', 130);
-  motorE.setMoviment('F', 130);
+  motorD.setMoviment('F', 150);
+  motorE.setMoviment('F', 150);
   delay(2200);
   motorD.setMoviment('S', 0);
   motorE.setMoviment('S', 0);
   delay(300);
   motorD.setMoviment('B', 200);
   motorE.setMoviment('F', 200);
-  delay(1800);
+  delay(1100);
   motorD.setMoviment('S', 0);
   motorE.setMoviment('S', 0);
   delay(300);
-  while (SC < mediaLinhaSC) { // até achar o preto
+  updateSensors();
+  while (SC < 900) { // até achar o preto
     updateSensors();
     motorD.setMoviment('F', 130);
     motorE.setMoviment('F', 130);
   }
-  
+  return;
 }
 
 void travarRobo() {

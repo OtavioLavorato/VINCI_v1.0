@@ -8,11 +8,17 @@ void updateSensors(){
       SC = analogRead(SENSOR_CENTRAL);
       SCE = analogRead(SENSORCENTRALESQ);
       SCD = analogRead(SENSORCENTRALDIR);
-
+      Sharp = sharp.getDistance();
       SCORE = analogRead(CEsq); //LÊ SENSOR DE COR ESQUERDA
       SCORD = analogRead(CDir); //LÊ SENSOR DE COR DIREITA
 
-      fCurso = digitalRead(fimDeCurso);
+        if (digitalRead(fimDeCurso) == LOW) {
+        fCurso = true;
+        delay(50);
+        }else{
+          fCurso = false;
+          delay(50);
+        }
 }
 
 
