@@ -59,7 +59,7 @@ if ((((SE1 > mediaLinha) && (SE2 < mediaLinha) && (SE3 < mediaLinha) && (SD1 < m
      ((SE1 < mediaLinha) && (SE2 < mediaLinha) && (SE3 > mediaLinha) && (SD1 < mediaLinha) && (SD2 < mediaLinha) && (SD3 < mediaLinha)) ||
      ((SE1 > mediaLinha) && (SE2 > mediaLinha) && (SE3 < mediaLinha) && (SD1 < mediaLinha) && (SD2 < mediaLinha) && (SD3 < mediaLinha)) ||  // P-P-B * B-B-B
      ((SE1 < mediaLinha) && (SE2 > mediaLinha) && (SE3 > mediaLinha) && (SD1 < mediaLinha) && (SD2 < mediaLinha) && (SD3 < mediaLinha)))
-    && (Vol1 == 0) && (Vol2 == 0) && (Vol3 == 0)  && (SC < mediaLinhaSC)) {
+    && (Vol1 == 0) && (Vol2 == 0) && (Vol3 == 0) ) {
     Serial.println("ALINHAMENTO COM IF ");
     while( SC < mediaLinha){
      updateSensors();
@@ -76,7 +76,7 @@ else if ((((SE1 < mediaLinha) && (SE2 < mediaLinha) && (SE3 < mediaLinha) && (SD
           ((SE1 < mediaLinha) && (SE2 < mediaLinha) && (SE3 < mediaLinha) && (SD1 < mediaLinha) && (SD2 < mediaLinha) && (SD3 > mediaLinha)) ||
           ((SE1 < mediaLinha) && (SE2 < mediaLinha) && (SE3 < mediaLinha) && (SD1 < mediaLinha) && (SD2 > mediaLinha) && (SD3 > mediaLinha)) ||  // B-B-B * B-P-P
           ((SE1 < mediaLinha) && (SE2 < mediaLinha) && (SE3 < mediaLinha) && (SD1 > mediaLinha) && (SD2 > mediaLinha) && (SD3 < mediaLinha)))
-         && (Vol1 == 0) && (Vol2 == 0) && (Vol3 == 0)  && (SC < mediaLinhaSC)) {  // B-B-B * P-P-B
+         && (Vol1 == 0) && (Vol2 == 0) && (Vol3 == 0) ) {  // B-B-B * P-P-B
          Serial.println("ALINHAMENTO COM IF ");
     while( SC < mediaLinha){
         updateSensors();
