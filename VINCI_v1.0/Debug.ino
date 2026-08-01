@@ -195,7 +195,32 @@ void PrintSegueLinha() {
 
 
   }
+void printLinha() {
+  Serial.print("[ ");
 
+  // Esquerda
+  Serial.print(SE3 > mediaLinha ? "1" : "0");
+  Serial.print(" ");
+  Serial.print(SE2 > mediaLinha ? "1" : "0");
+  Serial.print(" ");
+  Serial.print(SE1 > mediaLinha ? "1" : "0");
+
+  Serial.print(" | ");
+
+  // Central (invertido)
+  Serial.print(SC > mediaLinhaSC ? "1" : "0");
+
+  Serial.print(" | ");
+
+  // Direita
+  Serial.print(SD1 > mediaLinha ? "1" : "0");
+  Serial.print(" ");
+  Serial.print(SD2 > mediaLinha ? "1" : "0");
+  Serial.print(" ");
+  Serial.print(SD3 > mediaLinha ? "1" : "0");
+
+  Serial.println(" ]");
+}
 void debugOLEDSegueLinha(){
   updateSensors();
    writeOLED(

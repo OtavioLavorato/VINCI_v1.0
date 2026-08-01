@@ -14,10 +14,8 @@ void updateSensors(){
 
         if (digitalRead(fimDeCurso) == LOW) {
         fCurso = true;
-        delay(50);
         }else{
           fCurso = false;
-          delay(50);
         }
 }
 

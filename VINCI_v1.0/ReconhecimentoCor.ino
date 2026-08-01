@@ -27,13 +27,13 @@ char getColorGreen() {
   digitalWrite(pinVerdeSDCEsq, HIGH);
   digitalWrite(pinVermelhoSDCEsq, LOW);
 
-  delay(10);
+  delay(30);
 
   for (int i = 0; i < 10; i++) {
     updateSensors();
     vermelhoEsq += SCORE;
     vermelhoDir += SCORD;
-    delay(5);
+    delay(3);
   }
 
   vermelhoEsq /= 10;
@@ -48,13 +48,13 @@ char getColorGreen() {
   digitalWrite(pinVerdeSDCEsq, LOW);
   digitalWrite(pinVermelhoSDCEsq, HIGH);
 
-  delay(10);
+  delay(30);
 
   for (int i = 0; i < 10; i++) {
     updateSensors();
     verdeEsq += SCORE;
     verdeDir += SCORD;
-    delay(5);
+    delay(3);
   }
 
   verdeEsq /= 10;

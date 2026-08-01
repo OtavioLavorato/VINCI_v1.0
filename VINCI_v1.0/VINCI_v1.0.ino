@@ -58,8 +58,8 @@ int velocidadeCurva = 225;
 int mediaLinha = 900;
 int mediaLinhaSC= 900;
 // -------MÉDIAS COR-------
-int mediaCorEsq = 59;
-int mediaCorDir = -4;   
+int mediaCorEsq = -8;
+int mediaCorDir = -2;   
 // -------VARIÁVEIS-------
 int SE1 = 0, SE2 = 0, SE3 = 0, SD1 = 0, SD2 = 0, SD3 = 0, SCORE = 0, SCORD = 0, SC = 0, SCE = 0, SCD = 0, Vol1 = 0, Vol2 = 0, Vol3 = 0, Sharp = 0, ultraDir = 0, ultraEsq = 0;
 bool fCurso = false;
@@ -69,7 +69,7 @@ VinciEagles motorD(46, 47, 12); // M1
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 NewPing sensorDir(TRIG_DIR, ECHO_DIR, MAX_DIST);
 NewPing sensorEsq(TRIG_ESQ, ECHO_ESQ, MAX_DIST);
-SharpIR sharp(pinSharp, 430); // GP2Y0A41SK0F
+SharpIR sharp(SharpIR::GP2Y0A41SK0F, pinSharp); // GP2Y0A41SK0F
 
 void setup() {
   Serial.begin(9600);
@@ -136,14 +136,13 @@ void setup() {
   //  logo display
   logoOLED();
   Debug(11);
-
+  updateSensors();
 }
 void loop() {
- updateSensors();
- if(fCurso == false){
-  Serial.println("false");
-  }else{
-    Serial.println("true");
-  }
-
+    updateSensors();
+    if(Sharp < 10){
+      curvaEsq();
+    }else{
+      SegueLinha();
+    }
 }

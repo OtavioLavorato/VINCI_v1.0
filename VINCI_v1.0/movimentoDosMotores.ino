@@ -60,7 +60,7 @@ char confirmarVerde() {
 
   int D = 0, E = 0, B = 0, S = 0;
 
-  for (int i = 0; i < 20; i++) {
+  for (int i = 0; i < 10; i++) {
 
     char cor = getColorGreen();
 
@@ -191,8 +191,8 @@ void curvaEsq(){
   motorD.setMoviment('S', 0);
   motorE.setMoviment('S', 0);
   delay(300);
-  motorD.setMoviment('B', 200);
-  motorE.setMoviment('F', 200);
+  motorD.setMoviment('F', 200);
+  motorE.setMoviment('B', 200);
   delay(1800);
   motorD.setMoviment('S', 0);
   motorE.setMoviment('S', 0);
@@ -276,9 +276,9 @@ void beco() {
 
 
   //Inicia o giro
-  motorD.setMoviment('F', velocidade);
-  motorE.setMoviment('B', velocidade);
-  delay(3000);
+  motorD.setMoviment('F', 220);
+  motorE.setMoviment('B', 220);
+  delay(3400);
   
   while( SC < mediaLinhaSC) { // até achar o preto
     updateSensors();
