@@ -132,3 +132,34 @@ while(SC < mediaLinhaSC){
     motorD.setMoviment('F', 170);
   }
 }
+/*
+  }else{  //Gap
+      if(travaSala3){ //SE SALA 3 TRAVADA
+        SC = analogRead(C);
+        if(SC <= mediaLinhaPrata){
+          moverFrente(600, 1300); //MOVE POR PASSO
+          Sala3(); //ATIVA SALA 3
+        }
+      }
+      
+      if(SD1 <= mediaLinha && SD2 <= mediaLinha && SD3 <= mediaLinha && SE3 <= mediaLinha && SE2 <= mediaLinha && SE1 <= mediaLinha && SC <= mediaLinhaSC){ //B-B-B-B-B-B-B
+        vermelho = getColorRed(); //TESTA VERMELHO
+        if(vermelho == 'V'){ //SE VERMELHO
+          while (true){
+            Debug(9); //ALERTA VERMELHO
+            digitalWrite(3, HIGH);
+            digitalWrite(40, HIGH);
+            digitalWrite(39, HIGH);
+            digitalWrite(37, HIGH);
+          }
+        }else{
+          moverFrente(10); //MOVE FRENTE
+          return; //VOLTA A SEGUIR LINHA
+        }
+      }else{
+        Debug(8);
+        detectObstaculo(); //TESTA OBSTACULO
+        moverFrente(5); //MOVE POR PASSOS
+      }
+  }
+*/
