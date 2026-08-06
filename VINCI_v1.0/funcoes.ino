@@ -8,7 +8,7 @@ void updateSensors(){
       SC = analogRead(SENSOR_CENTRAL);
       SCE = analogRead(SENSORCENTRALESQ);
       SCD = analogRead(SENSORCENTRALDIR);
-      Sharp = sharp.getDistance();
+      Sharp = analogRead(pinSharp);
       SCORE = analogRead(CEsq); //LÊ SENSOR DE COR ESQUERDA
       SCORD = analogRead(CDir); //LÊ SENSOR DE COR DIREITA
 
@@ -22,7 +22,7 @@ void updateSensors(){
 
 int validadorSC() {
   int SC, contadorSC = 0;
-  
+
   //TESTE DE VALIDADOR: Testa 60x
   for(int i = 0; i != 60; i++){
     //Se for preto, adicionar mais um no contadorSC
@@ -30,8 +30,9 @@ int validadorSC() {
     if (SC > mediaLinhaSC) { 
       contadorSC++; 
     }
-    delay(2);
+    delay(1);
   }
+
   return contadorSC;
 }
 

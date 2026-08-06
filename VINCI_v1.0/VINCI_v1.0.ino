@@ -52,7 +52,6 @@
 // -------MÉDIAS VELOCIDADE-------
 int velocidade = 180;
 int velocidade2 = 195;
-int contRed = 0;
 int velocidadeCurva = 225;
 // -------MÉDIAS SEGUELINHA-------
 int mediaLinha = 900;
@@ -139,10 +138,5 @@ void setup() {
   updateSensors();
 }
 void loop() {
-    updateSensors();
-    if(Sharp < 10){
-      curvaEsq();
-    }else{
-      SegueLinha();
-    }
+    SegueLinha();
 }
